@@ -1,22 +1,15 @@
 /* oddlyworking.app home page, set as an iOS Messages chat: a bar with the avatar, the sentence about the apps
    split into sent bubbles, and a message field that writes to support.
-   Light and dark follow the system. The typeface is the system one (San Francisco on Apple devices).
+   Always dark, whatever the system theme. The typeface is the system one (San Francisco on Apple devices).
    The bubbles are in index.html. home.js adds the app cards; without it the names are plain links. */
 
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff; --ink: #000000; --sub: #6c6c70; --sent: #007aff; --link: #0062cc;
-  --glass: rgba(255, 255, 255, .78); --line: rgba(0, 0, 0, .07); --shadow: 0 6px 22px rgba(0, 0, 0, .11);
-  --card: #ffffff; --chip: #e9e9eb;
+  color-scheme: dark;
+  --bg: #000000; --ink: #ffffff; --sub: #98989f; --sent: #0a84ff; --link: #4da3ff;
+  --glass: rgba(255, 255, 255, .13); --line: rgba(255, 255, 255, .14); --shadow: 0 6px 22px rgba(0, 0, 0, .5);
+  --card: #1c1c1e; --chip: #3a3a3c;
   --m: clamp(16px, 3vw, 40px);
   --face: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000; --ink: #ffffff; --sub: #98989f; --sent: #0a84ff; --link: #4da3ff;
-    --glass: rgba(255, 255, 255, .13); --line: rgba(255, 255, 255, .14); --shadow: 0 6px 22px rgba(0, 0, 0, .5);
-    --card: #1c1c1e; --chip: #3a3a3c;
-  }
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

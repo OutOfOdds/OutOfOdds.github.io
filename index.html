@@ -7,24 +7,28 @@
 <meta name="description" content="oddlyworkingapp is a one-person iOS studio. Small apps for iPhone, mostly for game nights.">
 <meta property="og:title" content="oddlyworkingapp">
 <meta property="og:description" content="A one-person iOS studio. Small apps for iPhone, mostly for game nights. All apps oddly working.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a2e36">
-<link rel="preload" href="/fonts/BricolageGrotesque-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/BricolageGrotesque-text-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home.css?v=5">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/home.css?v=6">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151515'/%3E%3Ctext x='4' y='22' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='17' letter-spacing='-1' fill='%23EFEDE6'%3Eo%3Ctspan fill='%23E0482B'%3Ew%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-<script src="/home.js?v=3" defer></script>
+<script src="/home.js?v=4" defer></script>
 </head>
 <body>
 <div class="stage">
   <header class="bar wrap">
-    <span>oddlyworking.app</span>
-    <nav aria-label="Main"><a href="https://apps.apple.com/developer/mike-mailyan/id1547807750"><span class="wide">All apps on the </span>App Store<span aria-hidden="true"> ↗</span></a></nav>
+    <a class="glass pill" href="https://github.com/OutOfOdds">GitHub</a>
+    <div class="who">
+      <span class="ava" aria-hidden="true">o<i>w</i></span>
+      <span class="glass">oddlyworking.app</span>
+    </div>
+    <a class="glass pill" href="https://apps.apple.com/developer/mike-mailyan/id1547807750" aria-label="All apps on the App Store">App Store<span aria-hidden="true">&nbsp;↗</span></a>
   </header>
 
   <main class="wrap">
     <h1 class="vh">oddlyworking.app: small apps for iPhone, made by one person</h1>
-<!-- ================= THE SENTENCE =================
+<!-- ================= THE CHAT =================
+     One <p class="b"> is one bubble; the last bubble also has "tail".
      Change the words around the app links. Keep each app link whole, on its own line;
      put punctuation right after </a>, with no space, so it never wraps away from the name.
      Ready-made links (the name links to the app's first page; descriptions and card links are in home.js):
@@ -40,35 +44,48 @@
        <a class="app soon" data-app="houserules" href="/house-rules/"><img src="/assets/icons/houserules.webp" alt="" width="256" height="256"><span>House Rules</span></a>
        <a class="app soon" data-app="drip"><img src="/assets/icons/drip.webp" alt="" width="256" height="256"><span>Drip</span></a>
      "soon" in the class gives a dashed line: the app is not out yet. Drip has no page, so its name is not a link. -->
-    <p class="say">
-      I make small apps for iPhone.
-      <a class="app" data-app="flipscore" href="https://apps.apple.com/app/id6747075064"><img src="/assets/icons/flipscore.webp" alt="" width="256" height="256"><span>Flip &amp; Score</span></a>,
-      <a class="app" data-app="skyjo" href="https://apps.apple.com/app/id6830564784"><img src="/assets/icons/skyjo.webp" alt="" width="256" height="256"><span>Skyjo Scorepad</span></a>
-      and
-      <a class="app" data-app="riichiclub" href="https://apps.apple.com/app/id6499211526"><img src="/assets/icons/riichiclub.webp" alt="" width="256" height="256"><span>RiichiClub</span></a>
-      keep score.
-      <a class="app" data-app="tmhelper" href="https://apps.apple.com/app/id1627456078"><img src="/assets/icons/tmhelper.webp" alt="" width="256" height="256"><span>TMHelper</span></a>
-      and
-      <a class="app" data-app="voidbound" href="https://apps.apple.com/app/id6759371512"><img src="/assets/icons/voidbound.webp" alt="" width="256" height="256"><span>Voidbound</span></a>
-      help at the table.
-      <a class="app" data-app="oracle" href="https://apps.apple.com/app/id1564639558"><img src="/assets/icons/oracle.webp" alt="" width="256" height="256"><span>Oracle</span></a>
-      is a party game,
-      <a class="app" data-app="pokerlog" href="https://apps.apple.com/app/id1547807748"><img src="/assets/icons/pokerlog.webp" alt="" width="256" height="256"><span>PokerLog</span></a>
-      a poker journal,
-      <a class="app" data-app="capsula" href="https://apps.apple.com/app/id6823259496"><img src="/assets/icons/capsula.webp" alt="" width="256" height="256"><span>Capsula</span></a>
-      a pill reminder.
-      <a class="app soon" data-app="pokerpal" href="/pokerpal/"><img src="/assets/icons/pokerpal.webp" alt="" width="256" height="256"><span>PokerPal</span></a>,
-      <a class="app soon" data-app="houserules" href="/house-rules/"><img src="/assets/icons/houserules.webp" alt="" width="256" height="256"><span>House Rules</span></a>
-      and
-      <a class="app soon" data-app="drip"><img src="/assets/icons/drip.webp" alt="" width="256" height="256"><span>Drip</span></a>
-      are next.
-    </p>
-<!-- ================= /THE SENTENCE ================= -->
+    <div class="say">
+      <p class="day"><b>iMessage</b>Today</p>
+      <p class="b">Hi! I make small apps for iPhone.</p>
+      <p class="b">
+        <a class="app" data-app="flipscore" href="https://apps.apple.com/app/id6747075064"><img src="/assets/icons/flipscore.webp" alt="" width="256" height="256"><span>Flip &amp; Score</span></a>,
+        <a class="app" data-app="skyjo" href="https://apps.apple.com/app/id6830564784"><img src="/assets/icons/skyjo.webp" alt="" width="256" height="256"><span>Skyjo Scorepad</span></a>
+        and
+        <a class="app" data-app="riichiclub" href="https://apps.apple.com/app/id6499211526"><img src="/assets/icons/riichiclub.webp" alt="" width="256" height="256"><span>RiichiClub</span></a>
+        keep score.
+      </p>
+      <p class="b">
+        <a class="app" data-app="tmhelper" href="https://apps.apple.com/app/id1627456078"><img src="/assets/icons/tmhelper.webp" alt="" width="256" height="256"><span>TMHelper</span></a>
+        and
+        <a class="app" data-app="voidbound" href="https://apps.apple.com/app/id6759371512"><img src="/assets/icons/voidbound.webp" alt="" width="256" height="256"><span>Voidbound</span></a>
+        help at the table.
+      </p>
+      <p class="b">
+        <a class="app" data-app="oracle" href="https://apps.apple.com/app/id1564639558"><img src="/assets/icons/oracle.webp" alt="" width="256" height="256"><span>Oracle</span></a>
+        is a party game,
+        <a class="app" data-app="pokerlog" href="https://apps.apple.com/app/id1547807748"><img src="/assets/icons/pokerlog.webp" alt="" width="256" height="256"><span>PokerLog</span></a>
+        a poker journal,
+        <a class="app" data-app="capsula" href="https://apps.apple.com/app/id6823259496"><img src="/assets/icons/capsula.webp" alt="" width="256" height="256"><span>Capsula</span></a>
+        a pill reminder.
+      </p>
+      <p class="b tail">
+        <a class="app soon" data-app="pokerpal" href="/pokerpal/"><img src="/assets/icons/pokerpal.webp" alt="" width="256" height="256"><span>PokerPal</span></a>,
+        <a class="app soon" data-app="houserules" href="/house-rules/"><img src="/assets/icons/houserules.webp" alt="" width="256" height="256"><span>House Rules</span></a>
+        and
+        <a class="app soon" data-app="drip"><img src="/assets/icons/drip.webp" alt="" width="256" height="256"><span>Drip</span></a>
+        are next.
+      </p>
+      <p class="sent">Delivered</p>
+    </div>
+<!-- ================= /THE CHAT ================= -->
   </main>
 
   <footer class="foot wrap">
-    <div class="mail"><p class="lab">Contact</p><a href="mailto:support@oddlyworking.app">support@oddlyworking.app</a></div>
-    <div class="fine"><p>© 2026 oddlyworking.app. <span>Made in one person’s spare time.</span></p><nav aria-label="More"><a href="https://github.com/OutOfOdds">GitHub</a></nav></div>
+    <a class="glass field" href="mailto:support@oddlyworking.app" aria-label="Write to support@oddlyworking.app">
+      <span class="to"><span>Write to </span>support@oddlyworking.app</span>
+      <span class="send" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3.5M4 8.2l5-5 5 5"/></svg></span>
+    </a>
+    <p class="fine">© 2026 oddlyworking.app. Made in one person’s spare time.</p>
   </footer>
 </div>
 </body>

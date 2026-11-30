@@ -1,5 +1,5 @@
-/* oddlyworking.app home page: a card for every app name in the sentence, and the sentence size.
-   Without this file the page still works: the names are links and home.css sets the size. */
+/* oddlyworking.app home page: a card for every app name in the chat.
+   Without this file the page still works: the names are plain links. */
 (function () {
   'use strict';
 
@@ -25,7 +25,6 @@
   var root = document.documentElement;
   var say = document.querySelector('.say');
   if (!say) return;
-  var bar = document.querySelector('.bar'), foot = document.querySelector('.foot');
   var phone = window.matchMedia('(max-width: 820px)');
   var ws = [];
 
@@ -122,48 +121,10 @@
     if (w && document.activeElement !== w.app) w.app.focus();
   });
 
-  // The sentence takes the largest size at which the bar, the sentence and the footer fit the first screen
-  // (on a phone, the bar and the sentence). The height comes from 100svh, so a phone's toolbars do not resize it.
-  var probe = el('div');
-  probe.setAttribute('aria-hidden', 'true');
-  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
-  document.body.appendChild(probe);
-  var lastW = 0, lastH = 0;
-
-  function fit() {
-    var W = root.clientWidth, H = probe.offsetHeight || window.innerHeight, small = phone.matches;
-    lastW = W; lastH = H;
-    say.style.fontSize = '';
-    var cs = getComputedStyle(say), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-    var room = H - bar.offsetHeight - pad - (small ? 0 : foot.offsetHeight);
-    var lo = small ? W * 0.068 : Math.max(26, W * 0.022), hi = small ? W * 0.11 : Math.min(W * 0.09, 168);
-    var apps = say.querySelectorAll('.app');
-    function fits() {
-      if (say.offsetHeight - pad > room) return false;
-      for (var j = 0; j < apps.length; j++) if (apps[j].offsetWidth > say.clientWidth) return false;
-      return true;
-    }
-    for (var i = 0; i < 12; i++) {
-      var mid = (lo + hi) / 2;
-      say.style.fontSize = mid + 'px';
-      if (fits()) lo = mid; else hi = mid;
-    }
-    say.style.fontSize = Math.floor(lo * 2) / 2 + 'px';
-    ws.forEach(place);
-  }
-
+  // keep an open card on the screen when the window changes
   var queued = 0;
   window.addEventListener('resize', function () {
     if (queued) return;
-    queued = requestAnimationFrame(function () {
-      queued = 0;
-      if (root.clientWidth !== lastW || probe.offsetHeight !== lastH) fit();
-    });
+    queued = requestAnimationFrame(function () { queued = 0; ws.forEach(place); });
   });
-  fit();
-  // the first fit asks for the fonts; fit again once they are in
-  if (document.fonts) {
-    if (document.fonts.ready) document.fonts.ready.then(fit);
-    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
-  }
 })();

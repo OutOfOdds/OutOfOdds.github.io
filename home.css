@@ -38,8 +38,8 @@ a { color: inherit; }
 .pill:first-child { justify-self: start; }
 .pill:last-child { justify-self: end; }
 .who { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ava { width: 56px; height: 56px; border-radius: 50%; background: #151515; color: #efede6; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; letter-spacing: -.06em; }
-.ava i { font-style: normal; color: #e0482b; }
+.ava { width: 56px; height: 56px; border-radius: 50%; background: #151515; overflow: hidden; display: block; }
+.ava svg { display: block; width: 100%; height: 100%; }
 .who .glass { padding: 5px 12px; border-radius: 14px; font-size: .8125rem; font-weight: 500; white-space: nowrap; }
 
 /* the chat: every bubble is sent, the last one has the tail */

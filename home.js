@@ -19,7 +19,7 @@
     capsula: { name: 'Capsula', desc: 'Medication reminders and a journal of every dose.', links: [store('6823259496'), ['Site', '/Capsula-Site/'], mail('capsula')] },
     pokerpal: { name: 'PokerPal', desc: 'PokerLog’s successor, rebuilt from scratch.', links: [['Page', '/pokerpal/'], ['Ideas', '/pokerpal/ideas/']] },
     houserules: { name: 'House Rules', desc: 'Home poker nights, from buy-ins to settle up.', links: [['Site', '/house-rules/'], ['Wiki', '/house-rules/wiki/']] },
-    drip: { name: 'Drip', desc: 'One drop at a time.', links: [] }
+    dew: { name: 'Dew', desc: 'Flashcards, a few a day.', links: [['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] }
   };
 
   var root = document.documentElement;

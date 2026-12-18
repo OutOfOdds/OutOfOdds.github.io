@@ -1,5 +1,3 @@
-/* oddlyworking.app home page: a card for every app name in the chat.
-   Without this file the page still works: the names are plain links. */
 (function () {
   'use strict';
 
@@ -22,109 +20,76 @@
     dew: { name: 'Dew', desc: 'Flashcards, a few a day.', links: [['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] }
   };
 
-  var root = document.documentElement;
-  var say = document.querySelector('.say');
-  if (!say) return;
-  var phone = window.matchMedia('(max-width: 820px)');
-  var ws = [];
+  const feed = document.querySelector('#feed');
+  const choices = document.querySelector('#choices');
+  const box = document.querySelector('dialog');
+  if (!box.showModal) return;
 
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
-    return n;
+  function show(view) {
+    for (const bubble of feed.querySelectorAll('[data-views]')) {
+      bubble.hidden = !bubble.dataset.views.split(' ').includes(view);
+    }
+    for (const button of choices.children) button.hidden = button.dataset.view === view;
   }
 
-  // wrap every name with its card: <span class="w"><a class="app">…</a><span class="pop">…</span></span>
-  [].forEach.call(say.querySelectorAll('.app[data-app]'), function (a, i) {
-    var app = APPS[a.getAttribute('data-app')];
-    if (!app) return;
-    var w = el('span', 'w'), pop = el('span', 'pop'), title = el('b', '', app.name), go = el('span', 'go');
-    pop.id = 'card-' + (i + 1);
-    if (a.classList.contains('soon')) title.appendChild(el('i', '', 'soon'));
-    pop.appendChild(title);
-    pop.appendChild(el('span', '', app.desc));
-    app.links.forEach(function (l) {
-      var link = el('a', '', l[0]);
-      link.href = l[1];
-      go.appendChild(link);
-    });
-    if (!app.links.length) go.appendChild(el('span', 'none', 'No page yet'));
-    pop.appendChild(go);
-    a.parentNode.insertBefore(w, a);
-    w.appendChild(a);
-    w.appendChild(pop);
-    // the name now opens its card; the card has the links
-    a.setAttribute('role', 'button');
-    a.setAttribute('aria-expanded', 'false');
-    a.setAttribute('aria-controls', pop.id);
-    if (!a.hasAttribute('href')) a.tabIndex = 0;
-    w.pop = pop; w.app = a;
-    ws.push(w);
+  choices.addEventListener('click', event => {
+    const view = event.target.dataset.view;
+    if (!view) return;
+    show(view);
+    feed.focus({preventScroll: true});
+    window.scrollTo(0, 0);
   });
 
-  function gutter() { return parseFloat(getComputedStyle(say.parentNode).paddingLeft) || 20; }
+  feed.addEventListener('click', event => {
+    const link = event.target.closest('[data-app]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    card(link.dataset.app);
+  });
 
-  // keep a card on the screen: shift it left near the right edge, open it upwards near the bottom
-  function place(w) {
-    var pop = w.pop;
-    pop.style.left = '';
-    w.classList.remove('up');
-    if (phone.matches) return;
-    var W = root.clientWidth, m = gutter(), r = w.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, x = 0;
-    if (r.left + pw > W - m) x = W - m - pw - r.left;
-    if (r.left + x < m) x = m - r.left;
-    if (x) pop.style.left = Math.round(x) + 'px';
-    if (r.bottom + 10 + ph > window.innerHeight && r.top - 10 - ph > 0) w.classList.add('up');
+  const shots = ['today','medicines','journal'].map(screen =>
+    '/Capsula-Site/capsula/screens/en/' + screen + '_dark.webp');
+  const icons = Object.fromEntries(Array.from(feed.querySelectorAll('[data-app]'),
+    link => [link.dataset.app, link.querySelector('img').src]));
+  function card(key) {
+    const app = APPS[key];
+    const links = app.links.map(([label, url], index) => {
+      if (index === 0) {
+        if (label === 'App Store') label = 'View in App Store ↗';
+        else if (label === 'Support') label = 'Visit support';
+        else label = 'Explore ' + app.name + ' ↗';
+      }
+      return `<a href="${url}">${label}</a>`;
+    });
+    const screens = key === 'capsula' ? shots.map((src, index) => {
+      const alt = ['Today', 'Medicines', 'Journal'][index];
+      return `<img tabindex="0" role="button" src="${src}" alt="${alt}">`;
+    }) : [];
+
+    box.innerHTML = `
+      <button class="close" aria-label="Close">×</button>
+      <img class="logo" alt="" src="${icons[key]}">
+      <h2 id="title">${app.name}</h2>
+      <p>${app.desc}</p>
+      ${screens.length ? '<div class="shots">' + screens.join('') + '</div>' : ''}
+      <div class="links">${links.join('')}</div>`;
+    box.showModal();
   }
 
-  function setOpen(w, on) {
-    w.classList.toggle('open', on);
-    w.app.setAttribute('aria-expanded', String(on));
-    if (on) w.classList.remove('x');
-  }
-  function closeOthers(keep) { ws.forEach(function (w) { if (w !== keep) setOpen(w, false); }); }
-
-  ws.forEach(function (w) {
-    w.addEventListener('pointerenter', function (e) {
-      if (e.pointerType === 'mouse') { place(w); closeOthers(w); }
-    });
-    w.addEventListener('pointerleave', function () { w.classList.remove('x'); });
-    w.addEventListener('focusin', function () { place(w); closeOthers(w); });
-    w.addEventListener('focusout', function (e) {
-      if (!w.contains(e.relatedTarget)) { w.classList.remove('x'); setOpen(w, false); }
-    });
-    w.app.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; // a new tab still opens the link
-      e.preventDefault();
-      var on = !w.classList.contains('open');
-      closeOthers(w);
-      place(w);
-      setOpen(w, on);
-      if (!on) w.classList.add('x');
-    });
-    w.app.addEventListener('keydown', function (e) {
-      if (e.key === ' ' || (e.key === 'Enter' && !w.app.hasAttribute('href'))) { e.preventDefault(); w.app.click(); }
-    });
+  box.addEventListener('click', event => {
+    const target = event.target;
+    if (target === box || target.closest('.close')) box.close();
+    if (target.matches('.shots img')) {
+      target.parentElement.classList.toggle('zoom');
+      target.scrollIntoView({inline:'center', block:'nearest'});
+    }
   });
-
-  // a tap or click outside the names closes the open card
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('.w')) closeOthers(null);
+  box.addEventListener('keydown', event => {
+    if (event.target.matches('.shots img') && ['Enter',' '].includes(event.key)) {
+      event.preventDefault();
+      event.target.click();
+    }
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    var w = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.w') : null;
-    ws.forEach(function (o) {
-      if (o.classList.contains('open') || o === w || o.matches(':hover')) { setOpen(o, false); o.classList.add('x'); }
-    });
-    if (w && document.activeElement !== w.app) w.app.focus();
-  });
-
-  // keep an open card on the screen when the window changes
-  var queued = 0;
-  window.addEventListener('resize', function () {
-    if (queued) return;
-    queued = requestAnimationFrame(function () { queued = 0; ws.forEach(place); });
-  });
+  show('home');
+  choices.hidden = false;
 })();

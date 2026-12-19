@@ -15,7 +15,7 @@
     oracle: { name: 'Oracle: Find the Mole', desc: 'A word party game for 4–8 friends sharing one phone.', links: [store('1564639558'), ['Details', '/apps/oracle/'], mail('oracle'), ['Privacy', '/en-US/privacy.html']] },
     pokerlog: { name: 'PokerLog', desc: 'A log of poker sessions and results.', links: [store('1547807748'), mail('pokerlog')] },
     capsula: { name: 'Capsula', desc: 'Medication reminders and a journal of every dose.', links: [store('6823259496'), ['Site', '/Capsula-Site/'], mail('capsula')] },
-    pokerpal: { name: 'PokerPal', desc: 'PokerLog’s successor, rebuilt from scratch.', links: [['Page', '/pokerpal/'], ['Ideas', '/pokerpal/ideas/']] },
+    pokerpal: { name: 'PokerPal', desc: 'PokerLog’s successor, rebuilt from scratch.', links: [['Page', '/pokerpal/']] },
     houserules: { name: 'House Rules', desc: 'Home poker nights, from buy-ins to settle up.', links: [['Site', '/house-rules/'], ['Wiki', '/house-rules/wiki/']] },
     dew: { name: 'Dew', desc: 'Flashcards, a few a day.', links: [['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] }
   };

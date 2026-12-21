@@ -108,8 +108,27 @@ dialog p{line-height:1.4;color:#cdced4;font-size:15px;margin-bottom:18px}
 }
 }
 
+/* the All apps view: a home screen of icons sent as a message; a tap opens the app card */
+.home,.note{align-self:flex-end;width:min(100%,420px)}
+.home{margin-top:6px;padding:22px 12px 18px;border-radius:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+.home button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;font-size:12px;font-weight:500;letter-spacing:0}
+.home img{width:62px;height:62px;border-radius:22.5%;transition:transform .15s}
+.home button:active img{transform:scale(.92)}
+.home span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home .soon{color:var(--sub)}
+.note{margin:4px 0 2px;font-size:12px;letter-spacing:0;color:var(--sub);text-align:center}
+
+/* the dock: quick replies and the message field stay at the bottom of the screen, like the field in Messages */
+.dock{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:20px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 20px)}
+.dock .field{background:#232325}
+#choices{margin:0 0 10px;max-width:100%}
+.foot{padding-top:4px}
+@media(max-width:820px){#choices{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+#choices button{flex:none;white-space:nowrap}
+}
+
 [hidden]{display:none!important}
 #feed:focus{outline:none}
 html:has(dialog[open]){overflow:hidden}
 @media(max-width:420px){.field .to span{display:none}}
-@media(prefers-reduced-motion:reduce){.app,.app img,.field .send{transition:none}}
+@media(prefers-reduced-motion:reduce){.app,.app img,.field .send,.home img{transition:none}}

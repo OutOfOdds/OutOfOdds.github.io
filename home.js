@@ -3,21 +3,25 @@
 
   var store = function (id) { return ['App Store', 'https://apps.apple.com/app/id' + id]; };
   var mail = function (box) { return ['Support', 'mailto:' + box + '@oddlyworking.app']; };
+  var caps = function (screen) { return '/Capsula-Site/capsula/screens/en/' + screen.toLowerCase() + '_dark.webp'; };
+  var pal = function (screen) { return '/pokerpal/media/screens/' + screen.toLowerCase() + '_dark.webp'; };
+  var three = function (key) { return [1, 2, 3].map(function (n) { return ['Screenshot ' + n, '/assets/shots/' + key + '-' + n + '.jpg']; }); };
 
-  // One entry per app: the full name, one line about it and the links on its card.
+  // One entry per app, in home screen order: the full name, one line about it and the links on its card.
+  // short is the label under the icon, soon means not out yet, shots are [alt, src] screenshots.
   // The first link is also where the name in index.html goes.
   var APPS = {
-    flipscore: { name: 'Flip & Score', desc: 'Score keeping for the Flip Seven card game.', links: [store('6747075064'), mail('flipscore')] },
-    skyjo: { name: 'Skyjo Scorepad', desc: 'Score keeping for Skyjo game nights.', links: [store('6830564784'), ['Support', '/skyjo/index.html'], ['Privacy', '/skyjo/privacy.html']] },
-    riichiclub: { name: 'RiichiClub', desc: 'Score keeping for riichi mahjong.', links: [store('6499211526'), mail('riichi')] },
-    tmhelper: { name: 'TMHelper', desc: 'A helper for Terraforming Mars.', links: [store('1627456078'), mail('tmhelper')] },
-    voidbound: { name: 'Voidbound', desc: 'A companion for Sorcery TCG games.', links: [store('6759371512'), mail('voidbound')] },
-    oracle: { name: 'Oracle: Find the Mole', desc: 'A word party game for 4–8 friends sharing one phone.', links: [store('1564639558'), ['Details', '/apps/oracle/'], mail('oracle'), ['Privacy', '/en-US/privacy.html']] },
-    pokerlog: { name: 'PokerLog', desc: 'A log of poker sessions and results.', links: [store('1547807748'), mail('pokerlog')] },
-    capsula: { name: 'Capsula', desc: 'Medication reminders and a journal of every dose.', links: [store('6823259496'), ['Site', '/Capsula-Site/'], mail('capsula')] },
-    pokerpal: { name: 'PokerPal', desc: 'PokerLog’s successor, rebuilt from scratch.', links: [['Page', '/pokerpal/']] },
-    houserules: { name: 'House Rules', desc: 'Home poker nights, from buy-ins to settle up.', links: [['Site', '/house-rules/'], ['Wiki', '/house-rules/wiki/']] },
-    dew: { name: 'Dew', desc: 'Flashcards, a few a day.', links: [['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] }
+    flipscore: { name: 'Flip & Score', short: 'Flip & Score', shots: three('flipscore'), desc: 'Score keeping for the Flip Seven card game.', links: [store('6747075064'), mail('flipscore')] },
+    skyjo: { name: 'Skyjo Scorepad', short: 'Skyjo', shots: three('skyjo'), desc: 'Score keeping for Skyjo game nights.', links: [store('6830564784'), ['Support', '/skyjo/index.html'], ['Privacy', '/skyjo/privacy.html']] },
+    riichiclub: { name: 'RiichiClub', shots: three('riichiclub'), desc: 'Score keeping for riichi mahjong.', links: [store('6499211526'), mail('riichi')] },
+    tmhelper: { name: 'TMHelper', shots: three('tmhelper'), desc: 'A helper for Terraforming Mars.', links: [store('1627456078'), mail('tmhelper')] },
+    voidbound: { name: 'Voidbound', shots: three('voidbound'), desc: 'A companion for Sorcery TCG games.', links: [store('6759371512'), mail('voidbound')] },
+    oracle: { name: 'Oracle: Find the Mole', short: 'Oracle', shots: three('oracle'), desc: 'A word party game for 4–8 friends sharing one phone.', links: [store('1564639558'), ['Details', '/apps/oracle/'], mail('oracle'), ['Privacy', '/en-US/privacy.html']] },
+    pokerlog: { name: 'PokerLog', shots: three('pokerlog'), desc: 'A log of poker sessions and results.', links: [store('1547807748'), mail('pokerlog')] },
+    capsula: { name: 'Capsula', shots: ['Today', 'Medicines', 'Journal'].map(function (s) { return [s, caps(s)]; }), desc: 'Medication reminders and a journal of every dose.', links: [store('6823259496'), ['Site', '/Capsula-Site/'], mail('capsula')] },
+    pokerpal: { name: 'PokerPal', soon: true, shots: ['Overview', 'Sessions', 'Statistics'].map(function (s) { return [s, pal(s)]; }), desc: 'PokerLog’s successor, rebuilt from scratch.', links: [['Page', '/pokerpal/']] },
+    houserules: { name: 'House Rules', soon: true, shots: three('houserules'), desc: 'Home poker nights, from buy-ins to settle up.', links: [['Site', '/house-rules/'], ['Wiki', '/house-rules/wiki/']] },
+    dew: { name: 'Dew', soon: true, shots: three('dew'), desc: 'Flashcards, a few a day.', links: [['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] }
   };
 
   const feed = document.querySelector('#feed');
@@ -47,10 +51,9 @@
     card(link.dataset.app);
   });
 
-  const shots = ['today','medicines','journal'].map(screen =>
-    '/Capsula-Site/capsula/screens/en/' + screen + '_dark.webp');
   const icons = Object.fromEntries(Array.from(feed.querySelectorAll('[data-app]'),
     link => [link.dataset.app, link.querySelector('img').src]));
+
   function card(key) {
     const app = APPS[key];
     const links = app.links.map(([label, url], index) => {
@@ -61,11 +64,8 @@
       }
       return `<a href="${url}">${label}</a>`;
     });
-    const screens = key === 'capsula' ? shots.map((src, index) => {
-      const alt = ['Today', 'Medicines', 'Journal'][index];
-      return `<img tabindex="0" role="button" src="${src}" alt="${alt}">`;
-    }) : [];
-
+    const screens = (app.shots || []).map(([alt, src]) =>
+      `<img tabindex="0" role="button" loading="lazy" src="${src}" alt="${alt}">`);
     box.innerHTML = `
       <button class="close" aria-label="Close">×</button>
       <img class="logo" alt="" src="${icons[key]}">
@@ -76,20 +76,36 @@
     box.showModal();
   }
 
-  box.addEventListener('click', event => {
-    const target = event.target;
-    if (target === box || target.closest('.close')) box.close();
-    if (target.matches('.shots img')) {
-      target.parentElement.classList.toggle('zoom');
-      target.scrollIntoView({inline:'center', block:'nearest'});
-    }
+  // The home screen: every app as an icon, a tap opens the app card.
+  const grid = document.querySelector('#grid');
+  grid.innerHTML = Object.keys(APPS).map(key => {
+    const app = APPS[key];
+    return `<button data-pick="${key}" aria-haspopup="dialog"><img src="${icons[key]}" alt="" width="62" height="62">` +
+      `<span${app.soon ? ' class="soon"' : ''}>${app.short || app.name}</span></button>`;
+  }).join('');
+  grid.addEventListener('click', event => {
+    const button = event.target.closest('[data-pick]');
+    if (button) card(button.dataset.pick);
   });
-  box.addEventListener('keydown', event => {
+
+  function zoom(event) {
+    const target = event.target;
+    if (!target.matches('.shots img')) return;
+    target.parentElement.classList.toggle('zoom');
+    target.scrollIntoView({inline:'center', block:'nearest'});
+  }
+  function keys(event) {
     if (event.target.matches('.shots img') && ['Enter',' '].includes(event.key)) {
       event.preventDefault();
       event.target.click();
     }
+  }
+  box.addEventListener('click', event => {
+    const target = event.target;
+    if (target === box || target.closest('.close')) box.close();
+    zoom(event);
   });
+  box.addEventListener('keydown', keys);
   show('home');
   choices.hidden = false;
 })();

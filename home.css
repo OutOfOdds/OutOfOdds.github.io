@@ -93,6 +93,8 @@ dialog p{line-height:1.4;color:#cdced4;font-size:15px;margin-bottom:18px}
 .shots.zoom img{width:65%;cursor:zoom-out}
 .links{clear:both;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding-top:18px}
 .links a{color:#79bcff;text-decoration:none}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:8px;border-top:1px solid #38383c}
+.step button{min-height:44px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#79bcff;font-size:15px}
 .links a:first-child{background:var(--sent);color:white;border-radius:26px;padding:13px;font-weight:600;width:100%;text-align:center}
 
 @media(max-width:820px){dialog{margin:auto auto 8px;padding:18px}

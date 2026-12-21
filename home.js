@@ -54,8 +54,15 @@
   const icons = Object.fromEntries(Array.from(feed.querySelectorAll('[data-app]'),
     link => [link.dataset.app, link.querySelector('img').src]));
 
-  function card(key) {
+  const order = Object.keys(APPS);
+  let open = null;
+  // step is -1 or 1 when the card was reached with an arrow: the same arrow keeps the focus
+  function card(key, step) {
     const app = APPS[key];
+    const at = order.indexOf(key);
+    const prev = order[(at + order.length - 1) % order.length];
+    const next = order[(at + 1) % order.length];
+    open = key;
     const links = app.links.map(([label, url], index) => {
       if (index === 0) {
         if (label === 'App Store') label = 'View in App Store ↗';
@@ -72,8 +79,13 @@
       <h2 id="title">${app.name}</h2>
       <p>${app.desc}</p>
       ${screens.length ? '<div class="shots">' + screens.join('') + '</div>' : ''}
-      <div class="links">${links.join('')}</div>`;
-    box.showModal();
+      <div class="links">${links.join('')}</div>
+      <div class="step">
+        <button data-step="-1" data-to="${prev}" aria-label="Previous app: ${APPS[prev].name}">‹ ${APPS[prev].short || APPS[prev].name}</button>
+        <button data-step="1" data-to="${next}" aria-label="Next app: ${APPS[next].name}">${APPS[next].short || APPS[next].name} ›</button>
+      </div>`;
+    if (!box.open) box.showModal();
+    if (step) box.querySelector('[data-step="' + step + '"]').focus();
   }
 
   // The home screen: every app as an icon, a tap opens the app card.
@@ -103,9 +115,16 @@
   box.addEventListener('click', event => {
     const target = event.target;
     if (target === box || target.closest('.close')) box.close();
+    const arrow = target.closest('[data-step]');
+    if (arrow) card(arrow.dataset.to, Number(arrow.dataset.step));
     zoom(event);
   });
   box.addEventListener('keydown', keys);
+  box.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    card(box.querySelector('[data-step="' + step + '"]').dataset.to, step);
+  });
   show('home');
   choices.hidden = false;
 })();

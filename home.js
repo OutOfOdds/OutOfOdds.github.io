@@ -19,9 +19,9 @@
     oracle: { name: 'Oracle: Find the Mole', short: 'Oracle', shots: three('oracle'), desc: 'A word party game for 4–8 friends sharing one phone.', links: [store('1564639558'), ['Details', '/apps/oracle/'], mail('oracle'), ['Privacy', '/en-US/privacy.html']] },
     pokerlog: { name: 'PokerLog', shots: three('pokerlog'), desc: 'A log of poker sessions and results.', links: [store('1547807748'), mail('pokerlog')] },
     capsula: { name: 'Capsula', shots: ['Today', 'Medicines', 'Journal'].map(function (s) { return [s, caps(s)]; }), desc: 'Medication reminders and a journal of every dose.', links: [store('6823259496'), ['Site', '/Capsula-Site/'], mail('capsula')] },
+    dew: { name: 'Dew', shots: three('dew'), desc: 'Flashcards, a few a day.', links: [store('6845964093'), ['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] },
     pokerpal: { name: 'PokerPal', soon: true, shots: ['Overview', 'Sessions', 'Statistics'].map(function (s) { return [s, pal(s)]; }), desc: 'PokerLog’s successor, rebuilt from scratch.', links: [['Page', '/pokerpal/']] },
-    houserules: { name: 'House Rules', soon: true, shots: three('houserules'), desc: 'Home poker nights, from buy-ins to settle up.', links: [['Site', '/house-rules/'], ['Wiki', '/house-rules/wiki/']] },
-    dew: { name: 'Dew', soon: true, shots: three('dew'), desc: 'Flashcards, a few a day.', links: [['Support', '/dew/'], ['Privacy', '/dew/privacy.html']] }
+    houserules: { name: 'House Rules', soon: true, shots: three('houserules'), desc: 'Home poker nights, from buy-ins to settle up.', links: [['Site', '/house-rules/'], ['Wiki', '/house-rules/wiki/']] }
   };
 
   const feed = document.querySelector('#feed');

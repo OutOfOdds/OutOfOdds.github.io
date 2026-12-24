@@ -13,7 +13,7 @@
   var APPS = {
     flipscore: { name: 'Flip & Score', short: 'Flip & Score', shots: three('flipscore'), desc: 'Score keeping for the Flip Seven card game.', links: [store('6747075064'), mail('flipscore')] },
     skyjo: { name: 'Skyjo Scorepad', short: 'Skyjo', shots: three('skyjo'), desc: 'Score keeping for Skyjo game nights.', links: [store('6830564784'), ['Support', '/skyjo/index.html'], ['Privacy', '/skyjo/privacy.html']] },
-    riichiclub: { name: 'RiichiClub', shots: three('riichiclub'), desc: 'Score keeping for riichi mahjong.', links: [store('6499211526'), mail('riichi')] },
+    riichiclub: { name: 'RiichiClub', shots: three('riichiclub'), desc: 'Score keeping for riichi mahjong.', links: [store('6499211526'), mail('riichi'), ['Privacy', '/riichiclub/privacy.html']] },
     tmhelper: { name: 'TMHelper', shots: three('tmhelper'), desc: 'A helper for Terraforming Mars.', links: [store('1627456078'), mail('tmhelper')] },
     voidbound: { name: 'Voidbound', shots: three('voidbound'), desc: 'A companion for Sorcery TCG games.', links: [store('6759371512'), mail('voidbound')] },
     oracle: { name: 'Oracle: Find the Mole', short: 'Oracle', shots: three('oracle'), desc: 'A word party game for 4–8 friends sharing one phone.', links: [store('1564639558'), ['Details', '/apps/oracle/'], mail('oracle'), ['Privacy', '/en-US/privacy.html']] },
